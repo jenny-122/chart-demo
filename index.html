@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Top 5 U.S. medications in 2024</title>
+  <style>
+    :root {
+      font-family: system-ui, sans-serif;
+      color: #18242f;
+      background: #f7f9fb;
+      line-height: 1.5;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; }
+    main { width: min(72rem, calc(100% - 2rem)); margin: clamp(2rem, 6vw, 4rem) auto; }
+    h1 { margin: 0; font-size: clamp(1.85rem, 5vw, 2.6rem); line-height: 1.15; }
+    .source { margin: .6rem 0 1.8rem; color: #48586a; }
+    a { color: #164f82; text-underline-offset: .18em; }
+    :focus-visible { outline: 3px solid #196bad; outline-offset: 3px; }
+
+    .medication-search { width: min(100%, 25rem); margin-bottom: 1.5rem; }
+    .medication-search label { display: block; margin-bottom: .4rem; font-weight: 650; }
+    .search-field { position: relative; }
+    .search-field input {
+      width: 100%;
+      padding: .65rem .85rem;
+      border: 1px solid #748598;
+      border-radius: .45rem;
+      color: inherit;
+      background: #fff;
+      font: inherit;
+    }
+    .suggestions {
+      position: absolute;
+      z-index: 1;
+      inset: calc(100% + .35rem) 0 auto;
+      margin: 0;
+      padding: .3rem;
+      max-height: 15rem;
+      overflow-y: auto;
+      border: 1px solid #c8d4e0;
+      border-radius: .45rem;
+      background: #fff;
+      box-shadow: 0 .3rem .85rem #18242f1a;
+      list-style: none;
+    }
+    .suggestions li { padding: .45rem .65rem; border-radius: .25rem; cursor: pointer; }
+    .suggestions li:hover { text-decoration: underline; text-underline-offset: .18em; }
+    .suggestions [aria-selected="true"] {
+      background: #dceefb;
+      box-shadow: inset 3px 0 #196bad;
+    }
+    #search-status { margin: .45rem 0 0; color: #48586a; }
+    #search-status:empty { margin: 0; }
+
+    .table-scroll { overflow-x: auto; border: 1px solid #c8d4e0; border-radius: .55rem; }
+    table { width: 100%; min-width: 54rem; border-collapse: separate; border-spacing: 0; background: #fff; }
+    th, td { padding: .8rem .75rem; text-align: left; vertical-align: top; }
+    thead { background: #eaf0f6; }
+    tbody tr:nth-child(even) { background: #f5f8fb; }
+    tbody tr > * { border-top: 1px solid #d6e0ea; }
+    td:first-child { font-variant-numeric: tabular-nums; }
+    td:last-child { white-space: nowrap; }
+    .medication-row { scroll-margin-top: 1rem; }
+    .medication-row:target { background: #dceefb; }
+    .medication-row:target > :first-child { box-shadow: inset 4px 0 #196bad; }
+    .medication-row:focus-visible { outline-offset: -3px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Top 5 U.S. medications in 2024</h1>
+    <p class="source">Ranked by estimated U.S. outpatient prescriptions from <a href="https://clincalc.com/DrugStats/Top200Drugs.aspx">ClinCalc DrugStats</a>.</p>
+
+    <div class="medication-search" role="search">
+      <label for="generic-name">Search generic names</label>
+      <div class="search-field">
+        <input id="generic-name" type="text" role="combobox" aria-autocomplete="list"
+          aria-controls="suggestions" aria-expanded="false" placeholder="Try pril"
+          autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" disabled>
+        <ul class="suggestions" id="suggestions" role="listbox" aria-label="Matching medications" hidden></ul>
+      </div>
+      <p id="search-status" role="status"></p>
+      <noscript><p>Use your browser’s Find command to search this table.</p></noscript>
+    </div>
+
+    <div class="table-scroll" role="region" aria-label="Medication table" tabindex="0">
+      <table aria-label="Top five medications">
+        <thead>
+          <tr>
+            <th scope="col">Rank</th>
+            <th scope="col">Generic name</th>
+            <th scope="col">Example U.S. brand</th>
+            <th scope="col">Drug class</th>
+            <th scope="col">Example use</th>
+            <th scope="col">Selected interaction</th>
+            <th scope="col">DailyMed label</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="medication-row" id="atorvastatin" tabindex="-1">
+            <td>1</td>
+            <th scope="row">Atorvastatin</th>
+            <td>Lipitor</td>
+            <td>Statin</td>
+            <td>Lowers elevated LDL cholesterol</td>
+            <td>Clarithromycin can raise atorvastatin levels and increase the risk of muscle injury.</td>
+            <td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a60cc18b-0631-4cf0-b021-9f52224ece65">Lipitor</a></td>
+          </tr>
+          <tr class="medication-row" id="levothyroxine" tabindex="-1">
+            <td>2</td>
+            <th scope="row">Levothyroxine</th>
+            <td>Synthroid</td>
+            <td>Thyroid hormone (T4)</td>
+            <td>Hypothyroidism</td>
+            <td>Calcium carbonate and ferrous sulfate can reduce levothyroxine absorption.</td>
+            <td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1e11ad30-1041-4520-10b0-8f9d30d30fcc">Synthroid</a></td>
+          </tr>
+          <tr class="medication-row" id="metformin" tabindex="-1">
+            <td>3</td>
+            <th scope="row">Metformin</th>
+            <td>Glucophage</td>
+            <td>Biguanide</td>
+            <td>Type 2 diabetes</td>
+            <td>Excessive alcohol intake increases the risk of metformin-associated lactic acidosis.</td>
+            <td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=011de1a5-1ac0-4831-9e8d-26ec79ba2205">Metformin</a></td>
+          </tr>
+          <tr class="medication-row" id="amlodipine" tabindex="-1">
+            <td>4</td>
+            <th scope="row">Amlodipine</th>
+            <td>Norvasc</td>
+            <td>Dihydropyridine calcium channel blocker</td>
+            <td>Hypertension and chronic stable angina</td>
+            <td>Amlodipine can increase simvastatin levels.</td>
+            <td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7367289c-b0b0-466a-83e2-558e2985c29f">Norvasc</a></td>
+          </tr>
+          <tr class="medication-row" id="lisinopril" tabindex="-1">
+            <td>5</td>
+            <th scope="row">Lisinopril</th>
+            <td>Zestril</td>
+            <td>ACE inhibitor</td>
+            <td>Hypertension and systolic heart failure</td>
+            <td>Spironolactone or potassium supplements can increase the risk of high blood potassium.</td>
+            <td><a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=838c2d78-d2d8-4981-9ec9-e50ef9e1a5d8">Zestril</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <script>
+    const input = document.querySelector('#generic-name');
+    const suggestions = document.querySelector('#suggestions');
+    const status = document.querySelector('#search-status');
+    const medications = [...document.querySelectorAll('.medication-row')].map(row => {
+      const name = row.querySelector('th[scope="row"]').textContent.trim();
+      return { row, name, searchName: name.toLowerCase() };
+    });
+    let matches = [];
+    let activeIndex = 0;
+
+    function matchPriority(name, query) {
+      if (name === query) return 0;
+      return name.startsWith(query) ? 1 : 2;
+    }
+
+    function closeSuggestions() {
+      suggestions.hidden = true;
+      input.setAttribute('aria-expanded', 'false');
+      input.removeAttribute('aria-activedescendant');
+      status.textContent = '';
+    }
+
+    function highlightOption(index) {
+      suggestions.children[activeIndex].setAttribute('aria-selected', 'false');
+      activeIndex = index;
+      const option = suggestions.children[activeIndex];
+      option.setAttribute('aria-selected', 'true');
+      input.setAttribute('aria-activedescendant', option.id);
+    }
+
+    function jumpTo(medication) {
+      input.value = medication.name;
+      closeSuggestions();
+      location.hash = medication.row.id;
+      medication.row.focus({ preventScroll: true });
+      medication.row.scrollIntoView({ block: 'start', inline: 'nearest' });
+    }
+
+    function showSuggestions() {
+      closeSuggestions();
+      suggestions.replaceChildren();
+      const query = input.value.trim().toLowerCase();
+      if (!query) return;
+
+      matches = medications.filter(medication => medication.searchName.includes(query));
+      matches.sort((left, right) => matchPriority(left.searchName, query) - matchPriority(right.searchName, query));
+      if (matches.length === 0) {
+        status.textContent = 'No generic names match.';
+        return;
+      }
+
+      for (const medication of matches) {
+        const option = document.createElement('li');
+        option.id = `suggestion-${medication.row.id}`;
+        option.setAttribute('role', 'option');
+        option.setAttribute('aria-selected', 'false');
+        option.textContent = medication.name;
+        option.addEventListener('click', () => jumpTo(medication));
+        suggestions.append(option);
+      }
+
+      activeIndex = 0;
+      suggestions.hidden = false;
+      input.setAttribute('aria-expanded', 'true');
+      highlightOption(0);
+    }
+
+    input.addEventListener('input', showSuggestions);
+    input.addEventListener('blur', closeSuggestions);
+    suggestions.addEventListener('mousedown', event => event.preventDefault());
+
+    input.addEventListener('keydown', event => {
+      if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        const wasOpen = !suggestions.hidden;
+        if (!wasOpen) showSuggestions();
+        if (suggestions.hidden) return;
+
+        event.preventDefault();
+        const direction = event.key === 'ArrowDown' ? 1 : -1;
+        const last = matches.length - 1;
+        let next = activeIndex + direction;
+        if (!wasOpen) next = direction === 1 ? 0 : last;
+        highlightOption(Math.max(0, Math.min(last, next)));
+        suggestions.children[activeIndex].scrollIntoView({ block: 'nearest' });
+      } else if (event.key === 'Enter' && !suggestions.hidden) {
+        event.preventDefault();
+        jumpTo(matches[activeIndex]);
+      } else if (event.key === 'Escape' && !suggestions.hidden) {
+        event.preventDefault();
+        closeSuggestions();
+      }
+    });
+
+    input.disabled = false;
+  </script>
+</body>
+</html>
